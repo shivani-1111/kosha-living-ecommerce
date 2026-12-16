@@ -1,0 +1,22 @@
+# Netlify: deploys the storefront + admin as a frontend-only demo.
+# VITE_API_MODE=local runs the store on in-browser demo data, so no Express server
+# or Postgres is needed. To use the real API instead, remove VITE_API_MODE and set
+# VITE_API_URL to the deployed server (see README "Deploying").
+[build]
+  command = "npm run build -w web"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_API_MODE = "local"
+
+# The app uses history routing: send every unknown path to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

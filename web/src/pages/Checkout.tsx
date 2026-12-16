@@ -190,7 +190,7 @@ export default function Checkout() {
       void api.me().then((u) => u && setUser(u));
       navigate(`/order-confirmed/${r.order.number}`);
     } else {
-      setPayError(r.message);
+      setPayError('message' in r ? r.message : 'Payment failed. Please try again.');
       setPending({ order: r.order, intent: { provider: 'test', amount: r.order.total } });
     }
   };

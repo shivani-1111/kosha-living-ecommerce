@@ -102,7 +102,7 @@ export function OrderAdminDetail({ number }: { number: string }) {
   if (error) return <ErrorState error={error} onRetry={reload} />;
   if (!o) return <EmptyState icon={<LuSearch />} title="Order not found" body="Check the order number and try again." action={<Button onClick={() => navigate('/admin/orders')}>All orders</Button>} />;
 
-  const run = async (key: string, fn: () => Promise<typeof o>, msg: string) => {
+  const run = async (key: string, fn: () => Promise<NonNullable<typeof o>>, msg: string) => {
     setBusy(key);
     try {
       setData(await fn());
