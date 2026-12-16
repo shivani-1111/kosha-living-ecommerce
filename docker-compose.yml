@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kosha
+      POSTGRES_PASSWORD: kosha
+      POSTGRES_DB: kosha
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kosha"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:

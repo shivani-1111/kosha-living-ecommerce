@@ -1,0 +1,20 @@
+{
+  "name": "kosha-living",
+  "private": true,
+  "description": "Kosha Living: React + Express + PostgreSQL e-commerce store with admin dashboard",
+  "workspaces": ["web", "server"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w server && npm run build -w web",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w server",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "demo:build": "npm run build:standalone -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": { "node": ">=20" }
+}
