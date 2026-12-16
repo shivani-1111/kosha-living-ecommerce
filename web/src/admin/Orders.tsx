@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LuArrowLeft, LuSearch } from 'react-icons/lu';
-import type { OrderStatus, PaymentStatus } from '@shared/types';
+import type { Order, OrderStatus, PaymentStatus } from '@shared/types';
 import { ORDER_STATUSES } from '@shared/types';
 import { api, ApiError } from '../api';
 import { useAsync, useDebounced, useDocumentTitle } from '../lib/hooks';
@@ -102,7 +102,7 @@ export function OrderAdminDetail({ number }: { number: string }) {
   if (error) return <ErrorState error={error} onRetry={reload} />;
   if (!o) return <EmptyState icon={<LuSearch />} title="Order not found" body="Check the order number and try again." action={<Button onClick={() => navigate('/admin/orders')}>All orders</Button>} />;
 
-  const run = async (key: string, fn: () => Promise<typeof o>, msg: string) => {
+  const run = async (key: string, fn: () => Promise<Order>, msg: string) => {
     setBusy(key);
     try {
       setData(await fn());
