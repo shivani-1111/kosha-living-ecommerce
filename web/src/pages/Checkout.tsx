@@ -184,14 +184,14 @@ export default function Checkout() {
 
   const finish = (r: PaymentResult) => {
     setPending(null);
-    if (r.status === 'paid' || r.status === 'cod') {
+    if (r.status === 'failed' || r.status === 'dismissed') {
+      setPayError(r.message);
+      setPending({ order: r.order, intent: { provider: 'test', amount: r.order.total } });
+    } else {
       if (buyNowLine) clearBuyNow();
       else cart.clear();
       void api.me().then((u) => u && setUser(u));
       navigate(`/order-confirmed/${r.order.number}`);
-    } else {
-      setPayError(r.message);
-      setPending({ order: r.order, intent: { provider: 'test', amount: r.order.total } });
     }
   };
 
